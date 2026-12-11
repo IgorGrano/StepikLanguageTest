@@ -1,6 +1,6 @@
 import pytest
 from selenium import webdriver
-from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.edge.options import Options
 
 
 def pytest_addoption(parser):
@@ -18,9 +18,12 @@ def browser(request):
     options = Options()
     options.add_experimental_option("prefs", {"intl.accept_languages": user_language})
     options.page_load_strategy = "eager"
+    options.add_argument("--no-sandbox")
+    options.add_argument("--disable-dev-shm-usage")
+    options.add_argument("--disable-gpu")
 
-    print(f"\nstart chrome browser with language={user_language} for test..")
-    browser = webdriver.Chrome(options=options)
+    print(f"\nstart edge browser with language={user_language} for test..")
+    browser = webdriver.Edge(options=options)
     browser.implicitly_wait(10)
     yield browser
     print("\nquit browser..")
